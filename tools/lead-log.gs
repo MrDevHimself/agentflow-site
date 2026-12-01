@@ -34,7 +34,7 @@ const FIELDS = {
   source: "Where listings come from", adspend: "OK with N$1,500 ad spend",
   role: "Role", town: "Town",
 };
-const STATUS_RANK = { "Started": 0, "Not yet eligible": 1, "Form done": 2, "Booked": 3 };
+const STATUS_RANK = { "Started": 0, "Not yet eligible": 1, "South Africa waitlist": 1, "Form done": 2, "Booked": 3 };
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -106,7 +106,7 @@ function rowText_(row) {
 // Where alerts go. Set DISCORD_WEBHOOK in Project Settings > Script properties,
 // never in this file (the website code is public on GitHub).
 const SEND_EMAIL_TOO = false;
-const COLOURS = { "Booked": 0x16a34a, "Form done": 0x2563eb, "Stopped partway": 0xf59e0b, "Not yet eligible": 0x9ca3af };
+const COLOURS = { "Booked": 0x16a34a, "Form done": 0x2563eb, "Stopped partway": 0xf59e0b, "Not yet eligible": 0x9ca3af, "South Africa waitlist": 0x0ea5e9 };
 
 function alert_(row, what) {
   const sh = sheet_();
@@ -118,6 +118,7 @@ function alert_(row, what) {
     "Form done": "✅ " + name + " finished the form",
     "Stopped partway": "⏸️ " + name + " stopped at: " + (get("Stopped at") || "?"),
     "Not yet eligible": name + " doesn't qualify yet (under 3 listings)",
+    "South Africa waitlist": "🇿🇦 " + name + " joined the South Africa waiting list",
   };
   const sheetUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();
 
