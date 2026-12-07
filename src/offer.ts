@@ -10,5 +10,6 @@ export const offer = {
   faq: [
     { q: "What does the 30-day trial cost?", a: "For our first 2 partner agents, no service fee for 30 days. You only cover the ad spend, about N$3,700 for the first month, paid straight to Facebook. The first week runs at about N$200 a day so you see homeowner requests quickly, then it settles to about N$100 a day. Once those 2 spots are taken, the next agent gets their first month at half the usual fee." },
     { q: "What happens after 30 days?", a: "If it's working, we talk about carrying on and go through pricing together. If it's not, you walk away." },
+    { q: "What if the ads don't bring results?", a: "On a paid plan, if the ads bring you fewer than 5 genuine homeowner requests in a month, we refund half that month's service fee. A genuine request is a homeowner in your area, with a working number, asking for a market value assessment. It's in the agreement, and you see every request in your Friday summary, so you always know the count." },
   ],
 };
