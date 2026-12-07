@@ -8,7 +8,7 @@ export const offer = {
   booking: "Our first 2 partner agents get 30 days service-fee free, and the next gets the first month at half price.",
   meta: "We make and run your ads, video or image, and send every seller lead straight to you. Our first 2 partner agents get 30 days service-fee free.",
   faq: [
-    { q: "What does the 30-day trial cost?", a: "For our first 2 partner agents, no service fee for 30 days. You only cover the ad spend (N$1,500), which is the money that runs your ads. Once those 2 spots are taken, the next agent gets their first month at half the usual fee." },
+    { q: "What does the 30-day trial cost?", a: "For our first 2 partner agents, no service fee for 30 days. You only cover the ad spend, about N$3,700 for the first month, paid straight to Facebook. The first week runs at about N$200 a day so you see homeowner requests quickly, then it settles to about N$100 a day. Once those 2 spots are taken, the next agent gets their first month at half the usual fee." },
     { q: "What happens after 30 days?", a: "If it's working, we talk about carrying on and go through pricing together. If it's not, you walk away." },
   ],
 };
