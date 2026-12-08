@@ -11,12 +11,12 @@ const whatsappNotYet = `https://wa.me/264818226779?text=${encodeURIComponent("Hi
 const whatsappWaitlist = `https://wa.me/264818226779?text=${encodeURIComponent("Hi, I'm an agent in South Africa and I'd like to hear when AgentFlow opens there.")}`;
 const usesCalendly = CALENDLY_URL !== "";
 ---
-<Base title="Book a free call · AgentFlow" description={`Watch the 1-minute breakdown, then book a free 30-minute call. ${offer.booking}`}>
+<Base title="Book a free call · AgentFlow" description={`Watch the 1-minute breakdown, then book a free 30-minute call. ${offer.booking} ${offer.promise}`}>
   <Nav booking />
   <main class="wrap">
     <div class="intro">
       <h1 class="display">See if your spot's open.</h1>
-      <p class="lede">Watch the 1-minute breakdown, answer a few quick questions, then book a free 30-minute call. {offer.booking} <strong class="hot">Spots are limited.</strong></p>
+      <p class="lede">Watch the 1-minute breakdown, answer a few quick questions, then book a free 30-minute call. {offer.booking} <strong class="promise">{offer.promise}</strong> <strong class="hot">Spots are limited.</strong></p>
     </div>
 
     <p class="step">1. Watch how it works</p>
