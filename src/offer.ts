@@ -5,7 +5,7 @@ export const offer = {
   headline: ["We'll bring you seller leads. ", "You don't pay", " us a cent for 30 days."],
   lede: "We make and run your ads, video or image, and send every lead straight to you. Our first 2 partner agents pay no service fee for 30 days, and the next gets their first month at half price. You only cover the ad spend.",
   // The results promise, shown in bold under the headline and on the booking page.
-  promise: "After that, any paid month that brings you fewer than 5 homeowner requests gets half the fee back.",
+  promise: "Under 5 seller leads in a paid month? Half your fee back. It's in the contract.",
   micro: "30 days service-fee free for our first 2 agents",
   booking: "Our first 2 partner agents get 30 days service-fee free, and the next gets the first month at half price.",
   meta: "We make and run your ads, video or image, and send every seller lead straight to you. Our first 2 partner agents get 30 days service-fee free.",

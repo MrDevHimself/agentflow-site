@@ -14,7 +14,7 @@ const we = [
 
 const extras = [
   { i: "globe", t: "Your own listings page", d: "A page with all your listings on it, ready to share." },
-  { i: "house", t: "Listing videos", d: "In Windhoek and at the coast, we can also film and market your listings in person." },
+  { i: "house", t: "Listing videos", d: "In Windhoek, we can also film and market your listings in person." },
   { i: "file", t: "Weekly reports", d: "One for you, and one for your seller. All you do is press send." },
 ] as const;
 
@@ -27,7 +27,7 @@ const steps = [
 const faq = [
   ...offer.faq,
   { q: "Do I have to be on camera?", a: "No. We run image ads with your photo and branding. Video ads with you in them are an optional bonus." },
-  { q: "Where do you work?", a: "With agents across Namibia and South Africa. In-person filming is in Windhoek and at the coast." },
+  { q: "Where do you work?", a: "With agents across Namibia and South Africa. In-person filming is Windhoek only." },
 ] as const;
 ---
 <Base>
@@ -36,7 +36,8 @@ const faq = [
     <div class="wrap hero">
       <p class="eyebrow">For real estate agents in Namibia and South Africa</p>
       <h1 class="display">{offer.headline[0]}<span class="ul">{offer.headline[1]}<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 50 3, 110 3, 197 7" /></svg></span>{offer.headline[2]}</h1>
-      <p class="lede">{offer.lede} <strong class="promise">{offer.promise}</strong></p>
+      <p class="lede">{offer.lede}</p>
+      <p class="promise">{offer.promise}</p>
       <a class="btn big" href="/pitch">See if your spot's open</a>
       <p class="micro">{offer.micro} · <strong class="hot">Limited spots</strong></p>
     </div>
