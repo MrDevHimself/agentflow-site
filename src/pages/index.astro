@@ -4,31 +4,11 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
 import { offer } from "../offer";
-
-const we = [
-  { i: "pen", t: "We write your ads", d: "Scripts built to get homeowners to put their hand up." },
-  { i: "video", t: "We make them", d: "Image ads with your photo and branding. Video ads too, if you're up for being on camera." },
-  { i: "ads", t: "We run them", d: "Facebook and Instagram, aimed at homeowners in your area." },
-  { i: "send", t: "Every lead goes to you", d: "Name, number and what they're after, straight to your phone." },
-] as const;
-
-const extras = [
-  { i: "globe", t: "Your own listings page", d: "A page with all your listings on it, ready to share." },
-  { i: "house", t: "Listing videos", d: "In Windhoek, we can also film and market your listings in person." },
-  { i: "file", t: "Weekly reports", d: "One for you, and one for your seller. All you do is press send." },
-] as const;
-
-const steps = [
-  { i: "chat", t: "1. Book a free call", d: "30 minutes. We look at your area and see if it's a fit." },
-  { i: "rocket", t: "2. We launch", d: "Your ads are made and live within days." },
-  { i: "call", t: "3. Leads land on your phone", d: "You call each one within a day. That's your part." },
-] as const;
-
-const faq = [
-  ...offer.faq,
-  { q: "Do I have to be on camera?", a: "No. We run image ads with your photo and branding. Video ads with you in them are an optional bonus." },
-  { q: "Where do you work?", a: "With agents across Namibia and South Africa. In-person filming is Windhoek only." },
-] as const;
+import { LEAD_LOG_URL, CALENDLY_URL, GOOGLE_BOOKING_URL, LISTINGS_OPTIONS, NOT_YET, TOWNS, WAITLIST_TOWN } from "../booking";
+const whatsapp = `https://wa.me/264818226779?text=${encodeURIComponent("Hey there, just booked a strategy call, looking forward to it.")}`;
+const whatsappNotYet = `https://wa.me/264818226779?text=${encodeURIComponent("Hi, I'd like to hear when AgentFlow opens up to more agents.")}`;
+const whatsappWaitlist = `https://wa.me/264818226779?text=${encodeURIComponent("Hi, I'm an agent in South Africa and I'd like to hear when AgentFlow opens there.")}`;
+const usesCalendly = CALENDLY_URL !== "";
 ---
 <Base>
   <Nav />
@@ -37,66 +17,288 @@ const faq = [
       <p class="eyebrow">For real estate agents in Namibia and South Africa</p>
       <h1 class="display">{offer.headline[0]}<span class="ul">{offer.headline[1]}<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 50 3, 110 3, 197 7" /></svg></span>{offer.headline[2]}</h1>
       <p class="lede">{offer.lede}</p>
-      <p class="promise">{offer.promise}</p>
-      <a class="btn big" href="/pitch">See if your spot's open</a>
+      <a class="btn big" href="#book">See if your spot's open</a>
       <p class="micro">{offer.micro} · <strong class="hot">Limited spots</strong></p>
     </div>
 
     <div class="wrap">
-
-      <section class="part">
-        <div>
-          <h2>Here's the split</h2>
-          <p class="where">We do the handiwork. You close.</p>
-        </div>
-        <div class="split">
-          <ul class="items">
-            {we.map((s) => <li><Icon name={s.i} /><div><strong>{s.t}</strong><span class="d">{s.d}</span></div></li>)}
-          </ul>
-          <div class="you">
-            <p class="tag">Your part</p>
-            <p class="big">Call every lead within a day.</p>
-            <p class="thats">That's it.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="part">
-        <h2>Also included</h2>
-        <ul class="items">
-          {extras.map((s) => <li><Icon name={s.i} /><div><strong>{s.t}</strong><span class="d">{s.d}</span></div></li>)}
-        </ul>
-      </section>
-
-      <section class="part">
-        <h2>How it works</h2>
-        <ol class="items">
-          {steps.map((s) => <li><Icon name={s.i} /><div><strong>{s.t}</strong><span class="d">{s.d}</span></div></li>)}
-        </ol>
-      </section>
-
-      <section class="part">
-        <h2>Questions</h2>
-        <div class="faq">
-          {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-        </div>
-      </section>
-
-      <div class="cta">
-        <h2>You keep doing what you're good at. We do everything around it.</h2>
-        <a class="btn big" href="/pitch">See if your spot's open</a>
-        <p class="micro">{offer.micro} · <strong class="hot">Limited spots</strong></p>
+      <p class="step center">1. Watch how it works</p>
+      <div class="video">
+        <video controls playsinline preload="metadata" poster="/video/the-split.jpg">
+          <source src="/video/the-split.mp4" type="video/mp4" />
+        </video>
       </div>
+    </div>
+
+    <div class="wrap pledge">
+      <h2>{offer.promise[0]}<span class="uline">{offer.promise[1]}</span></h2>
+      <p>{offer.promiseNote}</p>
+    </div>
+
+    <section id="book" class="book">
+      <div class="wrap narrow">
+        <p class="step center">2. Check you qualify</p>
+        <h2 class="bookh">See if your spot's open.</h2>
+        <p class="note">We work with established agents in Windhoek and at the coast: at least 3 listings taken on in the last 6 months. Three quick steps, about a minute.</p>
+
+        <form id="qualify" class="form" novalidate data-log={LEAD_LOG_URL} data-notyet={NOT_YET} data-waitlist={WAITLIST_TOWN}>
+          <div class="progress" aria-live="polite">
+            <span>Step <b id="stepn">1</b> of 3</span>
+            <div class="pbar"><i id="pfill"></i></div>
+          </div>
+
+          <div class="pane" data-pane="1">
+            <label>Your name<input name="name" autocomplete="name" required /></label>
+            <label>Mobile number (WhatsApp)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+            <div class="nav"><button class="btn" type="button" data-next>Next</button></div>
+          </div>
+
+          <div class="pane" data-pane="2" hidden>
+            <fieldset>
+              <legend>Your role</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="role" value="Principal or agency owner" required /> Principal or agency owner</label>
+                <label class="choice"><input type="radio" name="role" value="Agent at an agency" /> Agent at an agency</label>
+                <label class="choice"><input type="radio" name="role" value="Independent agent" /> Independent agent</label>
+              </div>
+            </fieldset>
+            <label>Where do you mainly sell?
+              <select name="town" required>
+                <option value="">Choose one</option>
+                {TOWNS.map((t) => <option>{t}</option>)}
+              </select>
+            </label>
+            <label>Your agency, and the areas or suburbs you cover<input name="agency" placeholder="e.g. Example Realty, Klein Windhoek and Eros" required /></label>
+            <label>How many listings have you taken on in the last 6 months?
+              <select name="listings" required>
+                <option value="">Choose one</option>
+                {LISTINGS_OPTIONS.map((o) => <option>{o}</option>)}
+              </select>
+            </label>
+            <div class="nav"><button class="back" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+          </div>
+
+          <div class="pane" data-pane="3" hidden>
+            <fieldset>
+              <legend>Your ads run from your own Facebook account, so you pay Facebook directly for the ad spend: about N$3,700 for the first month, then about N$3,000 a month. Is that OK for you?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="adspend" value="Yes" required /> Yes</label>
+                <label class="choice"><input type="radio" name="adspend" value="No" /> No</label>
+                <label class="choice"><input type="radio" name="adspend" value="Want to discuss" /> Want to discuss</label>
+              </div>
+            </fieldset>
+            <label>Email<span class="hint">For your call invite</span><input name="email" type="email" autocomplete="email" required /></label>
+            <label><span>Link to your agent profile <span class="opt">(optional)</span></span><span class="hint">Property24, HouseFinder, your agency's website or Facebook page</span><input name="profile" inputmode="url" autocapitalize="off" /></label>
+            <div class="nav"><button class="back" type="button" data-back>Back</button><button class="btn" type="submit">Pick a time</button></div>
+          </div>
+
+          <p class="err" id="err" role="alert" hidden>Please fill in the fields marked in red.</p>
+          <p class="fine">Your answers save as you go, so we can follow up if something goes wrong. See our <a href="/privacy">privacy policy</a>.</p>
+        </form>
+
+        <div id="notyet" class="notyet" hidden>
+          <h2>Thanks, you're not quite there yet.</h2>
+          <p>Right now we're only taking on agents with at least 3 listings in the last 6 months, so we can give each one our full attention. Message us and we'll let you know when we open up.</p>
+          <a class="btn wa" href={whatsappNotYet} target="_blank" rel="noopener">Message us on WhatsApp</a>
+        </div>
+
+        <div id="waitlist" class="notyet" hidden>
+          <h2>You're on the South Africa list.</h2>
+          <p>We're only taking agents in Namibia for now, so we can give each one our full attention. You'll hear from us first when we open in South Africa.</p>
+          <a class="btn wa" href={whatsappWaitlist} target="_blank" rel="noopener">Message us on WhatsApp</a>
+        </div>
+
+        <div id="pick" hidden>
+          <p class="step center">3. Pick a time</p>
+          <div class="embed">
+            <iframe id="cal" title="Book a strategy call with AgentFlow" data-calendly={CALENDLY_URL} data-google={GOOGLE_BOOKING_URL}></iframe>
+          </div>
+          <p class="fine">By booking, you agree that we can use your details to arrange your call, as set out in our <a href="/privacy">privacy policy</a>.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="wrap narrow">
+    <section class="after">
+      <h2>After you book</h2>
+      <ol class="items">
+        <li><Icon name="mail" /><div><strong>1. Check your email</strong><span class="d">{usesCalendly ? "Calendly" : "Google"} sends you a confirmation with the call link. Look in Spam if it's not there.</span></div></li>
+        <li><Icon name="cal" /><div><strong>2. Save it to your calendar</strong><span class="d">The invite is already attached. Tap Yes so you don't miss it.</span></div></li>
+        <li>
+          <Icon name="chat" />
+          <div>
+            <strong>3. Confirm on WhatsApp</strong><span class="d">Send us a quick message so we know you're coming.</span>
+            <a class="btn wa" href={whatsapp} target="_blank" rel="noopener">Message us on WhatsApp</a>
+          </div>
+        </li>
+      </ol>
+    </section>
     </div>
   </main>
   <Footer />
 </Base>
 
+<script>
+  const form = document.getElementById("qualify") as HTMLFormElement;
+  const logUrl = form.dataset.log || "";
+  const notYet = form.dataset.notyet || "";
+  const waitTown = form.dataset.waitlist || "";
+  const labels: Record<string, string> = {
+    name: "Name", phone: "Mobile number", role: "Role", town: "Town",
+    agency: "Agency and areas", listings: "Listings in 6 months",
+    adspend: "Ad spend question", email: "Email", profile: "Profile link",
+  };
+  const panes = Array.from(form.querySelectorAll<HTMLElement>(".pane"));
+  const err = document.getElementById("err")!;
+
+  let sid = "";
+  try { sid = sessionStorage.getItem("af_sid") || ""; } catch {}
+  if (!sid) {
+    sid = (crypto.randomUUID?.() || String(Date.now()) + Math.random().toString(16).slice(2));
+    try { sessionStorage.setItem("af_sid", sid); } catch {}
+  }
+
+  let step = 1;
+  let at = "";
+  let status = "Started";
+  let timer: number | undefined;
+
+  function values() {
+    const fd = new FormData(form);
+    const out: Record<string, string> = {};
+    for (const k of Object.keys(labels)) out[k] = String(fd.get(k) ?? "").trim();
+    return out;
+  }
+
+  function send() {
+    if (!logUrl) return;
+    const v = values();
+    if (!Object.values(v).some((x) => x !== "") && status === "Started") return;
+    const body = JSON.stringify({ sid, values: v, at, status });
+    // text/plain keeps this a "simple" request, so Google's web app accepts it.
+    fetch(logUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body }).catch(() => {});
+  }
+
+  function later() {
+    clearTimeout(timer);
+    timer = window.setTimeout(send, 800);
+  }
+
+  form.addEventListener("focusin", (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.name && labels[el.name]) at = labels[el.name];
+  });
+  form.addEventListener("input", later);
+  form.addEventListener("change", later);
+  addEventListener("pagehide", () => { clearTimeout(timer); send(); });
+
+  function checkPane(pane: HTMLElement) {
+    let ok = true;
+    pane.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[required]").forEach((el) => {
+      const isRadio = el instanceof HTMLInputElement && el.type === "radio";
+      const field = isRadio ? el.closest("fieldset") : el.closest("label");
+      let valid = isRadio ? !!form.querySelector(`input[name="${el.name}"]:checked`) : el.checkValidity();
+      field?.classList.toggle("bad", !valid);
+      if (!valid) ok = false;
+    });
+    const profile = pane.querySelector<HTMLInputElement>('[name="profile"]');
+    if (profile && profile.value.trim() && !/\w+\.\w+/.test(profile.value)) {
+      profile.closest("label")?.classList.add("bad");
+      ok = false;
+    } else profile?.closest("label")?.classList.remove("bad");
+    err.hidden = ok;
+    if (!ok) pane.querySelector<HTMLElement>(".bad input, .bad select")?.focus();
+    return ok;
+  }
+
+  function show(n: number) {
+    step = n;
+    panes.forEach((p) => (p.hidden = Number(p.dataset.pane) !== n));
+    document.getElementById("stepn")!.textContent = String(n);
+    (document.getElementById("pfill") as HTMLElement).style.width = `${(n / 3) * 100}%`;
+    err.hidden = true;
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    panes[n - 1].querySelector<HTMLElement>("input, select")?.focus({ preventScroll: true });
+  }
+
+  function waitlisted() {
+    status = "South Africa waitlist";
+    at = "Finished";
+    send();
+    try { sessionStorage.removeItem("af_sid"); } catch {}
+    form.hidden = true;
+    document.getElementById("waitlist")!.hidden = false;
+  }
+
+  function notYetEligible() {
+    status = "Not yet eligible";
+    at = "Finished";
+    send();
+    try { sessionStorage.removeItem("af_sid"); } catch {}
+    form.hidden = true;
+    document.getElementById("notyet")!.hidden = false;
+  }
+
+  form.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => {
+    const pane = panes[step - 1];
+    if (!checkPane(pane)) return;
+    clearTimeout(timer);
+    at = `Step ${step + 1}`;
+    send();
+    if (step === 2 && waitTown && values().town === waitTown) return waitlisted();
+    if (step === 2 && values().listings === notYet) return notYetEligible();
+    show(step + 1);
+  }));
+  form.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(step - 1)));
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (step < 3) { (form.querySelector(`[data-pane="${step}"] [data-next]`) as HTMLElement)?.click(); return; }
+    if (!checkPane(panes[2])) return;
+    const v = values();
+    at = "Finished";
+    status = "Form done";
+    clearTimeout(timer);
+    send();
+    // A second form in this same tab starts a new row (this visit keeps its id for the booking).
+    try { sessionStorage.removeItem("af_sid"); } catch {}
+    form.hidden = true;
+    const frame = document.getElementById("cal") as HTMLIFrameElement;
+    const cal = frame.dataset.calendly || "";
+    if (cal) {
+      const u = new URL(cal);
+      u.searchParams.set("name", v.name);
+      u.searchParams.set("email", v.email);
+      u.searchParams.set("a1", v.phone);
+      u.searchParams.set("embed_type", "Inline");
+      u.searchParams.set("embed_domain", location.hostname);
+      u.searchParams.set("hide_gdpr_banner", "1");
+      frame.src = u.toString();
+    } else {
+      frame.src = frame.dataset.google || "";
+    }
+    const pick = document.getElementById("pick")!;
+    pick.hidden = false;
+    pick.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Calendly tells the page when a call is booked.
+  addEventListener("message", (e) => {
+    if (e.origin !== "https://calendly.com") return;
+    if (e.data?.event === "calendly.event_scheduled") {
+      status = "Booked";
+      at = "Booked";
+      send();
+    }
+  });
+</script>
+
 <style>
-  .hero { padding-block: clamp(64px, 12vw, 130px) clamp(48px, 8vw, 80px); }
+  .hero { padding-block: clamp(56px, 10vw, 110px) clamp(40px, 7vw, 72px); text-align: center; }
   .eyebrow { font-size: .95rem; font-weight: 600; color: var(--grey); margin-bottom: 18px; }
-  .hero h1 { max-width: 16ch; }
-  .hero .lede { margin: 24px 0 36px; max-width: 34rem; }
+  .hero h1 { max-width: 16ch; margin-inline: auto; }
+  .hero .lede { margin: 24px auto 36px; max-width: 34rem; }
   .btn.big { padding: 17px 28px; font-size: 1.05rem; }
   .micro { margin-top: 14px; color: var(--grey); font-size: .9rem; }
   .ul { position: relative; white-space: nowrap; }
@@ -105,22 +307,60 @@ const faq = [
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @media (prefers-reduced-motion: reduce) { .ul path { animation: none; stroke-dashoffset: 0; } }
 
+  .center { text-align: center; }
+  .pledge { text-align: center; padding-block: 8px 88px; }
+  .pledge h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; letter-spacing: -0.03em; font-weight: 800; max-width: 22ch; margin-inline: auto; }
+  .uline { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 4px; text-underline-offset: 8px; }
+  .pledge p { color: var(--grey); max-width: 34rem; margin: 14px auto 0; }
 
-  .split { display: grid; grid-template-columns: 1fr 200px; gap: 32px; align-items: start; }
-  .you { border: 1px solid var(--ink); border-radius: 14px; padding: 20px; }
-  .you .tag { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--grey); }
-  .you .big { font-weight: 700; font-size: 1.15rem; line-height: 1.3; margin-top: 8px; }
-  .you .thats { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; margin-top: 14px; }
-  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  .book { background: var(--soft); padding-block: 72px 16px; scroll-margin-top: 0; }
+  .narrow { max-width: 640px; }
+  .bookh { font-size: clamp(1.9rem, 4.6vw, 2.4rem); letter-spacing: -0.03em; font-weight: 800; text-align: center; margin-bottom: 16px; }
+  .book .note { text-align: center; margin: 0 0 24px; }
+  .book .form, .book .notyet, .book .embed { background: var(--paper); }
 
-  .faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
-  .faq details:first-child { padding-top: 0; }
-  .faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; color: var(--grey); font-weight: 400; }
-  .faq details[open] summary::after { content: "−"; }
-  .faq p { color: var(--grey); margin-top: 8px; }
 
-  .cta { border-top: 1px solid var(--line); padding-block: 96px; text-align: center; }
-  .cta h2 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); letter-spacing: -0.04em; font-weight: 800; line-height: 1.08; margin: 0 auto 28px; max-width: 20ch; }
+  [hidden] { display: none !important; }
+  .step { font-weight: 700; margin: 0 0 14px; }
+  .note { color: var(--grey); margin: -6px 0 20px; }
+  .video { border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; margin-bottom: 56px; }
+  .video video { width: 100%; height: 100%; display: block; }
+
+  .form { display: grid; gap: 18px; border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 4vw, 32px); margin-bottom: 56px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+  .form label, .form legend { display: grid; gap: 6px; font-weight: 600; font-size: .98rem; }
+  .form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .hint, .opt { color: var(--grey); font-weight: 400; font-size: .88rem; }
+  .form input:not([type="radio"]), .form select {
+    font: inherit; font-weight: 400; width: 100%; padding: 12px 14px; border: 1px solid #cfcfcf; border-radius: 8px; background: var(--paper); color: var(--ink);
+  }
+  .form input:focus, .form select:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; }
+  .form .choice { display: flex; align-items: center; gap: 8px; font-weight: 500; border: 1px solid #cfcfcf; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+  .choice input { accent-color: var(--ink); }
+  .bad input:not([type="radio"]), .bad select { border-color: var(--red); }
+  .bad legend, fieldset.bad .choice { color: var(--red); border-color: var(--red); }
+  .err { color: var(--red); font-weight: 600; margin: 0; }
+  .form button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  .pane { display: grid; gap: 18px; }
+  .nav { display: flex; gap: 12px; align-items: center; }
+  .back { background: none; color: var(--grey); padding: 12px 4px; text-decoration: underline; text-underline-offset: 3px; }
+  .progress { display: grid; gap: 8px; font-size: .9rem; color: var(--grey); }
+  .pbar { height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .pbar i { display: block; height: 100%; width: 33.34%; background: var(--ink); transition: width .25s ease; }
+  .form .fine { margin-top: 0; }
+
+  .notyet { border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 4vw, 32px); margin-bottom: 56px; display: grid; gap: 12px; }
+  .notyet h2 { font-size: 1.4rem; letter-spacing: -0.02em; }
+  .notyet p { color: var(--grey); }
+
+  .embed { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .embed iframe { width: 100%; height: 700px; border: 0; }
+  @media (max-width: 640px) { .embed iframe { height: 900px; } }
+
+  .fine { color: var(--grey); font-size: .85rem; margin-top: 14px; }
+  .wa { display: flex; width: fit-content; margin-top: 14px; }
+  .after { margin-top: 64px; margin-bottom: 72px; }
+  .after h2 { font-size: 1.4rem; letter-spacing: -0.02em; font-weight: 800; margin-bottom: 20px; text-align: center; }
 </style>

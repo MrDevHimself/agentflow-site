@@ -14,10 +14,21 @@
 
 [[redirects]]
   from = "/thankyou"
-  to = "/pitch"
+  to = "/#book"
   status = 301
 
 [[redirects]]
   from = "/thank-you"
-  to = "/pitch"
+  to = "/#book"
+  status = 301
+
+# The booking page is now part of the home page
+[[redirects]]
+  from = "/pitch"
+  to = "/#book"
+  status = 301
+
+[[redirects]]
+  from = "/pitch/"
+  to = "/#book"
   status = 301
