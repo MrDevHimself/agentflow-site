@@ -3,9 +3,9 @@
 export const offer = {
   // Homepage headline, in three parts. The middle part gets the red underline.
   headline: ["We'll bring you seller leads. ", "You don't pay", " us a cent for 30 days."],
-  lede: "We make and run your ads, video or image, and send every lead straight to you. Our first 2 partner agents pay no service fee for 30 days, and the next gets their first month at half price. You only cover the ad spend.",
+  lede: "We make and run your ads, video or image, and send every lead straight to you. Our first 2 partner agents pay no service fee for 30 days, and the next gets their first month at half price. You only cover the ad spend. After that, any paid month that brings you fewer than 5 homeowner requests gets half the fee back.",
   micro: "30 days service-fee free for our first 2 agents",
-  booking: "Our first 2 partner agents get 30 days service-fee free, and the next gets the first month at half price.",
+  booking: "Our first 2 partner agents get 30 days service-fee free, the next gets the first month at half price, and any paid month that brings fewer than 5 homeowner requests gets half the fee back.",
   meta: "We make and run your ads, video or image, and send every seller lead straight to you. Our first 2 partner agents get 30 days service-fee free.",
   faq: [
     { q: "What does the 30-day trial cost?", a: "For our first 2 partner agents, no service fee for 30 days. You only cover the ad spend, about N$3,700 for the first month, paid straight to Facebook. The first week runs at about N$200 a day so you see homeowner requests quickly, then it settles to about N$100 a day. Once those 2 spots are taken, the next agent gets their first month at half price: N$2,250 instead of N$4,500." },
