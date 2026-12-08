@@ -140,6 +140,10 @@ const usesCalendly = CALENDLY_URL !== "";
 </Base>
 
 <script>
+  // Links to /#book (and old /pitch links) land on the form once fonts and video have settled.
+  if (location.hash === "#book") {
+    addEventListener("load", () => document.getElementById("book")?.scrollIntoView());
+  }
   const form = document.getElementById("qualify") as HTMLFormElement;
   const logUrl = form.dataset.log || "";
   const notYet = form.dataset.notyet || "";
