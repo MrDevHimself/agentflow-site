@@ -22,16 +22,16 @@ const STALLED_MINUTES = 30;
 const HEADERS = [
   "Session", "Started", "Last update", "Status", "Stopped at",
   "Name", "Phone", "Email", "Profile link", "Agency and areas",
-  "Listings (6 months)", "Where listings come from", "OK with N$1,500 ad spend",
+  "Listings (6 months)", "Where listings come from", "OK with the ad spend",
   "Notified", "Follow-up notes", "Role", "Town",
 ];
 // Shown in alerts and emails, in this order.
 const SUMMARY = ["Status", "Stopped at", "Name", "Phone", "Email", "Role", "Town", "Agency and areas",
-  "Listings (6 months)", "OK with N$1,500 ad spend", "Profile link"];
+  "Listings (6 months)", "OK with the ad spend", "Profile link"];
 const FIELDS = {
   name: "Name", phone: "Phone", email: "Email", profile: "Profile link",
   agency: "Agency and areas", listings: "Listings (6 months)",
-  source: "Where listings come from", adspend: "OK with N$1,500 ad spend",
+  source: "Where listings come from", adspend: "OK with the ad spend",
   role: "Role", town: "Town",
 };
 const STATUS_RANK = { "Started": 0, "Not yet eligible": 1, "South Africa waitlist": 1, "Form done": 2, "Booked": 3 };
@@ -45,7 +45,9 @@ function sheet_() {
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
   }
-  if (sh.getLastColumn() < HEADERS.length) {
+  // Keep the header row in step with HEADERS (columns are matched by position).
+  const top = sh.getRange(1, 1, 1, HEADERS.length).getValues()[0];
+  if (top.join("|") !== HEADERS.join("|")) {
     sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
   }
   return sh;
